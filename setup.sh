@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: MIT
 # Aqua Elya — Quick Setup
 # Installs Python deps and optionally downloads Gemma 4
 

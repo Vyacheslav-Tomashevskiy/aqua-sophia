@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 Aqua Elya — Sensor Interface Layer
 Supports: stub (simulated), ESP32 (WiFi/HTTP), serial (USB).

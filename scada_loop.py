@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """
 Aqua Elya — Main SCADA Loop
 NFT Hydroponic Monitoring & Control with Gemma 4 Function Calling

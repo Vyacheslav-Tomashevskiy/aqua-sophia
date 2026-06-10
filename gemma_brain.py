@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 Aqua Elya — Gemma 4 Decision Engine with Function Calling
 Sends sensor readings to Gemma, gets back structured SCADA decisions.

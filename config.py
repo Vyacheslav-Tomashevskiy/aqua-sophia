@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 Aqua Elya — NFT Hydroponic SCADA Configuration
 Threshold values for 108-cell NFT system with 2x aerated 5-gal buckets.

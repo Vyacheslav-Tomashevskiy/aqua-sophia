@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 Aqua Elya — Camera Module
 Captures images from USB webcam for Gemma 4 multimodal crop analysis.

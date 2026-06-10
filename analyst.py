@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """
 Aqua Elya — Deep Analyst Brain (Gemma 4 26B MoE)
 Runs periodically on accumulated sensor data to find trends,
