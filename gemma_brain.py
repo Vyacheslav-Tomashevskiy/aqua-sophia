@@ -184,6 +184,7 @@ class GemmaBrain:
         self.api_url = (api_url or config.GEMMA_API_URL).rstrip("/")
         self.model = model or config.GEMMA_MODEL_NAME
         self.history = []  # Rolling context of recent decisions
+        self.online = True  # False after a failed API call — caller runs the failsafe
         try:
             import requests
             self._requests = requests
@@ -232,11 +233,14 @@ class GemmaBrain:
             resp.raise_for_status()
             data = resp.json()
         except Exception as e:
+            self.online = False
             log.error(f"Gemma API error: {e}")
             return [{"name": "alert_farmer", "arguments": {
                 "message": f"SCADA brain offline: {e}. Manual monitoring required.",
                 "severity": "critical"
             }}]
+
+        self.online = True
 
         # Parse function calls from response
         calls = []
@@ -344,3 +348,14 @@ def fallback_evaluate(reading) -> list[dict]:
         }})
 
     return calls
+
+
+def safety_net(reading) -> list[dict]:
+    """
+    Protective rule-based calls for when Gemma answered but is unreachable.
+
+    Same rules as fallback_evaluate, minus the no_action chatter — the caller
+    is already reporting that the brain is offline, so a cheerful "all nominal"
+    on top of that just muddies the terminal.
+    """
+    return [c for c in fallback_evaluate(reading) if c["name"] != "no_action"]

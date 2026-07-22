@@ -25,7 +25,7 @@ from pathlib import Path
 
 import config
 from sensors import SensorReading, create_sensor
-from gemma_brain import GemmaBrain, fallback_evaluate
+from gemma_brain import GemmaBrain, fallback_evaluate, safety_net
 from camera import create_camera
 
 # ---------------------------------------------------------------------------
@@ -273,6 +273,11 @@ def main():
                 else:
                     print("\n  🧠 Gemma evaluating...")
                 calls = brain.evaluate(prompt, image_b64=image_b64)
+                if not brain.online:
+                    # Gemma unreachable this tick — the hardcoded SCADA rules
+                    # still have to protect the crop and the pump.
+                    print("\n  ⚙️  Brain offline — applying rule-based failsafe")
+                    calls = safety_net(reading) + calls
             else:
                 calls = fallback_evaluate(reading)
 
